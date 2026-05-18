@@ -66,6 +66,10 @@ def my_tool(
     # implementation
 ```
 
+### Type annotations
+
+Every parameter and return value must have an explicit type annotation. Never use bare `Any` when a more specific type is available.
+
 ### Docstring conventions
 
 - **Line 1**: single-sentence summary (this is the tool's display name in the assistant)
