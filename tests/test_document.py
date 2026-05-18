@@ -1,5 +1,6 @@
 import os
 import pytest
+from pathlib import Path
 from tools.document import binary_document_to_markdown, document_path_to_markdown
 
 
@@ -69,3 +70,26 @@ class TestDocumentPathToMarkdown:
         assert isinstance(result, str)
         assert len(result) > 0
         assert "#" in result or "-" in result or "*" in result
+
+    def test_document_path_to_markdown_content_accuracy(self):
+        """Known text from the fixture appears in the converted output."""
+        result = document_path_to_markdown(self.DOCX_FIXTURE)
+
+        assert "Model Context Protocol" in result
+
+    def test_document_path_to_markdown_preserves_headings(self):
+        """Headings in the source document are rendered as markdown headings."""
+        result = document_path_to_markdown(self.DOCX_FIXTURE)
+
+        assert "# Overview" in result or "## Overview" in result
+
+    def test_document_path_to_markdown_with_relative_path(self):
+        """Function works when given a relative path."""
+        original_dir = os.getcwd()
+        try:
+            os.chdir(os.path.dirname(__file__))
+            result = document_path_to_markdown("fixtures/mcp_docs.docx")
+            assert isinstance(result, str)
+            assert len(result) > 0
+        finally:
+            os.chdir(original_dir)
